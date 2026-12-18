@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_oil_ttests",
+  "source_file": "HW4Problem 1.sas",
+  "source_blob_sha": "87fec40cbb3c2a874be2055ee4778c629e862632",
+  "source_commit": "766ea87fd253719547efcfd16bc9dcd517a5f9e3",
+  "notes": "Steps a-e (PROC MEANS t-tests, TTEST, ANOVA); oil cost files replaced by inline mock rows."
+}

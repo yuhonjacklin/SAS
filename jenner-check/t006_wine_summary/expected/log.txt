@@ -1,0 +1,72 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data winedata;
+5          	input iden alco mali ash alca magn tota flav nonf proa colo hue od28 prol;
+6          	label	iden='Identifier'
+7          			alco='Alcohol'
+8          			mali='Malic acid'
+9          			ash='Ash'
+10         			alca='Alcalinity of ash'
+11         			magn='Magnesium'
+12         			tota='Total phenols'
+13         			flav='Flavanoids'
+14         			nonf='Nonflavanoid phenols'
+15         			proa='Proanthocyanins'
+16         			colo='Color intensity'
+17         			hue='Hue'
+18         			od28='OD280/OD315 of diluted wines'
+19         			prol='Proline';
+20         title 'Wine Summary Data';
+21         datalines;
+32         ;
+33         run;
+
+NOTE: The data set WORK.WINEDATA has 10 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34         /* step 3) */
+35         proc means data=winedata;
+36         run;
+NOTE: There were 10 observations read from the data set WORK.WINEDATA.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37         /* step 4) */
+38         proc univariate data=winedata normal plot;
+39         	var mali;
+40         RUN;
+NOTE: There were 10 observations read from the data set WORK.WINEDATA.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.14 seconds
+      
+
+41         /* step 5) */
+42         proc chart data=winedata;
+43         vbar mali/subgroup=iden;
+44         run;
+NOTE: There were 10 observations read from the data set WORK.WINEDATA.
+NOTE: PROCEDURE CHART used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45         /* step 6) */
+46         proc plot data=winedata;
+47         plot mali*ash;
+48         by iden;
+49         run;
+50
+NOTE: PROC PLOT produced 1 plot(s) from 10 observations.
+NOTE: PROCEDURE PLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

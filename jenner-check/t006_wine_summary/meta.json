@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_wine_summary",
+  "source_file": "HW3Problem1.sas",
+  "source_blob_sha": "70e37016ba1682191ea99f1e6ffd95d9b0c889fa",
+  "source_commit": "766ea87fd253719547efcfd16bc9dcd517a5f9e3",
+  "notes": "MEANS/UNIVARIATE/CHART/PLOT; wine.txt replaced by 10 inline mock rows."
+}

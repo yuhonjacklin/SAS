@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_tennis_datastep",
+  "source_file": "HW2Problem1.sas",
+  "source_blob_sha": "e787f0f4e8cd718fb443b43a93c2220bf8579fa7",
+  "source_commit": "766ea87fd253719547efcfd16bc9dcd517a5f9e3",
+  "notes": "Steps 1-5 (data steps, SORT, split output); tennis.txt replaced by inline mock rows; step 6 file write omitted."
+}

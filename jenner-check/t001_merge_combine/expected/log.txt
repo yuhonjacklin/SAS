@@ -1,0 +1,205 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          DATA One;
+5          	INPUT ID age name $;
+6          	DATALINES;
+17         	;
+18         RUN;
+
+NOTE: The data set WORK.ONE has 10 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19         PROC PRINT DATA=One;
+20         RUN;
+
+NOTE: There were 10 observations read from the data set WORK.ONE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         DATA Two;
+23         	INPUT ID gender $ department $;
+24         	DATALINES;
+35         	;
+36         RUN;
+
+NOTE: The data set WORK.TWO has 10 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         PROC PRINT DATA=Two;
+39         RUN;
+
+NOTE: There were 10 observations read from the data set WORK.TWO.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         /* concatenating, interleaving, one-to-one merge, match merge */
+42
+43         /*concatenating */
+44         DATA combined1;
+45         	SET One Two;
+46         RUN;
+
+NOTE: There were 10 observations read from the data set WORK.ONE.
+NOTE: There were 10 observations read from the data set WORK.TWO.
+NOTE: The data set WORK.COMBINED1 has 20 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+47
+48         PROC PRINT data=combined1;
+49         RUN;
+
+NOTE: There were 20 observations read from the data set WORK.COMBINED1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         /* interleaving */
+52         PROC SORT data=One;
+53         	BY ID;
+54         RUN;
+NOTE: There were 10 observations read from the data set WORK.ONE.
+NOTE: The data set WORK.ONE has 10 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55         PROC SORT data=Two;
+56         	By ID;
+57         RUN;
+NOTE: There were 10 observations read from the data set WORK.TWO.
+NOTE: The data set WORK.TWO has 10 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58
+59         Data combined2;
+60         	SET One Two;
+61         	BY ID;
+62         RUN;
+
+NOTE: There were 10 observations read from the data set WORK.ONE.
+NOTE: There were 10 observations read from the data set WORK.TWO.
+NOTE: The data set WORK.COMBINED2 has 20 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+63
+64         PROC PRINT data=combined2;
+65         RUN;
+
+NOTE: There were 20 observations read from the data set WORK.COMBINED2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67         /* one-to-one merge */
+68         Data combined3;
+69         	MERGE One Two;
+70         RUN;
+
+NOTE: There were 10 observations read from the data set WORK.ONE.
+NOTE: There were 10 observations read from the data set WORK.TWO.
+NOTE: The data set WORK.COMBINED3 has 10 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+71
+72         PROC PRINT data=combined3;
+73         RUN;
+
+NOTE: There were 10 observations read from the data set WORK.COMBINED3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74
+75         /* match merge */
+76         DATA combined4;
+77         	MERGE One Two;
+78         	By ID;
+79         RUN;
+
+NOTE: There were 10 observations read from the data set WORK.ONE.
+NOTE: There were 10 observations read from the data set WORK.TWO.
+NOTE: The data set WORK.COMBINED4 has 11 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+80
+81         PROC PRINT data=combined4;
+82         RUN;
+
+NOTE: There were 11 observations read from the data set WORK.COMBINED4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+83
+84         DATA combined1;
+85         	SET One Two;
+86         RUN;
+
+NOTE: There were 10 observations read from the data set WORK.ONE.
+NOTE: There were 10 observations read from the data set WORK.TWO.
+NOTE: The data set WORK.COMBINED1 has 20 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+87
+88         PROC PRINT data=combined1;
+89         RUN;
+
+NOTE: There were 20 observations read from the data set WORK.COMBINED1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90
+91         /* Question 1)
+92         Concatenating and one-to-one merge does not require sorting. */
+93
+94
+95         /* Question 2)
+96         Interleaving and match merge do require sorting. */
+97
+98         /* Question 3)
+99         The top half (first 10 entries) remain the same, but the
+100        second attempt has its bottom half sorted by ID. This is
+101        because data Two was sorted by ID during interleaving
+102        combination; whereas the top half was already sorted by ID. */

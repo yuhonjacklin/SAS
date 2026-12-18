@@ -1,0 +1,112 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data car;
+5          input name $1-29 weight disp mileage fuel type $;
+6          label 	name='Model name'
+7          		weight='Weight'
+8          		disp='Disposition'
+9          		mileage='Mileage'
+10         		fuel='Fuel'
+11         		type='Type';
+12         datalines;
+37         ;
+38         run;
+
+NOTE: The data set WORK.CAR has 24 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         proc glm data=car;
+41         class type;
+42         model mileage=weight disp fuel;
+43         output out = outdata r = resid p = yhat;
+44         title 'GLM with TYPE accounted for';
+45         run;
+46
+47         /* Part 2 */
+48         proc glm data=car;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+49         model mileage=weight disp fuel;
+50         output out = outdata r = resid p = yhat;
+51         title 'GLM without TYPE accounted for';
+52         run;
+53
+54         proc reg data=car;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+55         model mileage=weight disp fuel / selection=backward;
+56         title 'REG without TYPE accounted for (backward)';
+57         run;
+58
+59         proc reg data=car;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60         model mileage=weight disp fuel / selection=forward;
+61         title 'REG without TYPE accounted for (forward)';
+62         run;
+63
+64         proc reg data=car;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65         model mileage=weight disp fuel / selection=stepwise;
+66         title 'REG without TYPE accounted for (stepwise)';
+67         run;
+68
+69         /* Part 3 */
+70         proc reg data=car;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71         model mileage=weight disp fuel / collin influence tol vif;
+72         output out = outdata r = resid p = yhat;
+73         title 'REG without TYPE accounted for';
+74         run;
+75
+76         proc plot data=outdata hpct=50 vpct=33;
+NOTE: The data set WORK.OUTDATA has 24 observations and 8 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77         plot resid*(weight disp fuel yhat)='*';
+78         run;
+79
+80         proc univariate data=outdata plot;
+NOTE: PROC PLOT produced 4 plot(s) from 24 observations.
+NOTE: PROCEDURE PLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81         var resid;
+82         run;
+NOTE: There were 24 observations read from the data set WORK.OUTDATA.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.14 seconds
+      
+
+83
+84
+85
