@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T19:27:15.199305Z",
+  "_captured_run_id": "r_9c41c0372118447b86db51f6f8b3cbcf",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: The data set WORK.CAR has 24 observations and 6 variables.",
+    "NOTE: DATA statement used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

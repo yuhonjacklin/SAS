@@ -1,0 +1,76 @@
+                                                   The Jenner System               19:27 Friday, December 18, 2026     1
+
+                                                                          bagels_    bagels_
+                   Obs    name               matches    wins    losses     served     eaten     male
+
+                    1     Roger Federer        1500     1200      300        40         12        1
+                    2     Rafael Nadal         1300     1050      250        35         20        1
+                    3     Novak Djokovic       1400     1100      300        50         15        1
+                    4     Andy Murray          1100      750      350        22         18        1
+                    5     Serena Williams      1000      850      150        30         10        0
+                    6     Venus Williams        900      650      250        18         14        0
+                    7     Maria Sharapova       800      600      200        25          9        0
+                    8     Simona Halep          700      460      240        12         11        0
+
+
+                                                   The Jenner System               19:27 Friday, December 18, 2026     2
+
+                              Obs    name               matches    wins    losses    male
+
+                               1     Roger Federer        1500     1200      300       1
+                               2     Rafael Nadal         1300     1050      250       1
+                               3     Novak Djokovic       1400     1100      300       1
+                               4     Andy Murray          1100      750      350       1
+                               5     Serena Williams      1000      850      150       0
+                               6     Venus Williams        900      650      250       0
+                               7     Maria Sharapova       800      600      200       0
+                               8     Simona Halep          700      460      240       0
+
+
+                                                   The Jenner System               19:27 Friday, December 18, 2026     3
+
+                     Obs    name               matches    wins    losses    male        pct    tour
+
+                      1     Roger Federer        1500     1200      300       1     0.80000    ATP
+                      2     Rafael Nadal         1300     1050      250       1     0.80769    ATP
+                      3     Novak Djokovic       1400     1100      300       1     0.78571    ATP
+                      4     Andy Murray          1100      750      350       1     0.68182    ATP
+                      5     Serena Williams      1000      850      150       0     0.85000    WTA
+                      6     Venus Williams        900      650      250       0     0.72222    WTA
+                      7     Maria Sharapova       800      600      200       0     0.75000    WTA
+                      8     Simona Halep          700      460      240       0     0.65714    WTA
+
+
+                                                   The Jenner System               19:27 Friday, December 18, 2026     4
+
+                     Obs    name               matches    wins    losses    male        pct    tour
+
+                      1     Serena Williams      1000      850      150       0     0.85000    WTA
+                      2     Rafael Nadal         1300     1050      250       1     0.80769    ATP
+                      3     Roger Federer        1500     1200      300       1     0.80000    ATP
+                      4     Novak Djokovic       1400     1100      300       1     0.78571    ATP
+                      5     Maria Sharapova       800      600      200       0     0.75000    WTA
+                      6     Venus Williams        900      650      250       0     0.72222    WTA
+                      7     Andy Murray          1100      750      350       1     0.68182    ATP
+                      8     Simona Halep          700      460      240       0     0.65714    WTA
+
+
+                                                   The Jenner System               19:27 Friday, December 18, 2026     5
+
+                     Obs    name              matches    wins    losses    male        pct    tour
+
+                      1     Rafael Nadal        1300     1050      250       1     0.80769    ATP
+                      2     Roger Federer       1500     1200      300       1     0.80000    ATP
+                      3     Novak Djokovic      1400     1100      300       1     0.78571    ATP
+                      4     Andy Murray         1100      750      350       1     0.68182    ATP
+
+
+                                                   The Jenner System               19:27 Friday, December 18, 2026     6
+
+                     Obs    name               matches    wins    losses    male        pct    tour
+
+                      1     Serena Williams      1000      850      150       0     0.85000    WTA
+                      2     Maria Sharapova       800      600      200       0     0.75000    WTA
+                      3     Venus Williams        900      650      250       0     0.72222    WTA
+                      4     Simona Halep          700      460      240       0     0.65714    WTA
+

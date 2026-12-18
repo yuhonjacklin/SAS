@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_car_glm_reg",
+  "source_file": "FinalProjectProblem1.sas",
+  "source_blob_sha": "145bb285a5469f59714f89341823ce6473a7df46",
+  "source_commit": "766ea87fd253719547efcfd16bc9dcd517a5f9e3",
+  "notes": "GLM/REG selection/UNIVARIATE/PLOT; car file replaced by inline mock rows."
+}

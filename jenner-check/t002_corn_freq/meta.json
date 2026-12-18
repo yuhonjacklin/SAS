@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_corn_freq",
+  "source_file": "HW3Problem2.sas",
+  "source_blob_sha": "12aae00b85f7eb8d291dbefc203187c63dfad720",
+  "source_commit": "766ea87fd253719547efcfd16bc9dcd517a5f9e3",
+  "notes": "PROC FREQ on corn data; infile of corn.txt replaced by 12 inline rows."
+}

@@ -1,0 +1,98 @@
+                                                    One-sided t-Test               19:27 Friday, December 18, 2026     1
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : Domestic2
+
+                            N            Mean         Std Dev         t Value        Pr > |t|
+                           ------------------------------------------------------------------
+                           12      -1.2166667       3.8991452      -1.0809182       0.3028620
+                           ------------------------------------------------------------------
+
+
+                                                    Two-sided t-Test               19:27 Friday, December 18, 2026     2
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : Imported2
+
+                            N            Mean         Std Dev         t Value        Pr > |t|
+                           ------------------------------------------------------------------
+                           12       2.4166667       3.7000819       2.2625388       0.0448916
+                           ------------------------------------------------------------------
+
+
+                                                     Paired t-test                 19:27 Friday, December 18, 2026     3
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : Diff
+
+                            N            Mean       Std Error         t Value        Pr > |t|
+                           ------------------------------------------------------------------
+                           12       1.3666667       0.1292949      10.5701512    4.2365007E-7
+                           ------------------------------------------------------------------
+
+
+                                                   Two-sample t-Test               19:27 Friday, December 18, 2026     4
+
+                                                  The TTEST Procedure
+                                                    Variable:  cost
+
+                 type        Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 1                                 6   17.6167    1.6388    0.6690   15.8000   20.5000
+                 2                                 6   16.1333    1.6232    0.6627   14.2000   18.9000
+                 Diff (1-2)  Pooled                     1.4833    1.6310    0.9417                    
+                 Diff (1-2)  Satterthwaite              1.4833              0.9417                    
+
+                 type        Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 1                           17.6167   15.8969   19.3365    1.6388    1.0230    4.0193
+                 2                           16.1333   14.4299   17.8367    1.6232    1.0132    3.9810
+                 Diff (1-2)  Pooled           1.4833   -0.6148    3.5815    1.6310    1.1396    2.8623
+                 Diff (1-2)  Satterthwaite    1.4833   -0.6148    3.5815                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            10      1.58    0.1463
+                                 Satterthwaite  Unequal      9.9991      1.58    0.1463
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F         5         5      1.02    0.9837
+
+
+                                                     One-Way ANOVA                 19:27 Friday, December 18, 2026     5
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              type             2  1 2     
+
+                                         Number of Observations Read        12
+                                         Number of Observations Used        12
+
+                                                Dependent Variable: cost
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    type                     1          6.6008          6.6008       2.48     0.1463
+                    Error                   10         26.6017          2.6602
+                    Corrected Total         11         33.2025
+
+                                   R-Square: 0.1988  Root MSE: 1.6310  Mean: 16.8750
+
+
+                                   Level of                ----------cost-----------
+                                   type                  N         Mean      Std Dev
+
+                                   1                     6      17.6167       1.6388
+                                   2                     6      16.1333       1.6232
+
+

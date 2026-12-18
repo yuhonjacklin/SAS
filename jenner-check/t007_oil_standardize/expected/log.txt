@@ -1,0 +1,62 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data crudeoil;
+5          input Date Domestic Imported Composite;
+6          datalines;
+19         ;
+20         run;
+
+NOTE: The data set WORK.CRUDEOIL has 12 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         proc univariate data=crudeoil;
+23         run;
+NOTE: There were 12 observations read from the data set WORK.CRUDEOIL.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24
+25         /* Domestic:  Mean	16.982	    Std Deviation	2.00037996
+26            Import:    Mean  16.888	    Std Deviation	1.91463763
+27            Composite: Mean  16.9336667	Std Deviation	1.94810515 */
+28
+29         proc standard data=crudeoil mean=17 std=2
+30         out=stndoil;
+31         var domestic imported composite;
+32         run;
+
+NOTE: There were 12 observations read from the data set WORK.CRUDEOIL.
+NOTE: The data set WORK.STNDOIL has 12 observations and 4 variables.
+NOTE: PROCEDURE STANDARD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         proc print data=crudeoil;
+35         run;
+
+NOTE: There were 12 observations read from the data set WORK.CRUDEOIL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37         proc print data=stndoil;
+38         run;
+
+NOTE: There were 12 observations read from the data set WORK.STNDOIL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
